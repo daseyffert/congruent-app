@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Join a group on Congruent</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #050509; color: #f2f2f2; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 72px 22px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  p { color: rgba(255, 255, 255, 0.82); }
+  ol { list-style: none; padding: 0; margin: 32px 0; }
+  li { margin-bottom: 24px; }
+  li span { display: block; margin-bottom: 8px; color: rgba(255, 255, 255, 0.62); font-size: 15px; }
+  a.button { display: block; padding: 15px; border-radius: 27px; text-align: center; font-weight: 600; text-decoration: none; background: #fff; color: #050509; }
+  a.quiet { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  code { font-size: 15px; user-select: all; -webkit-user-select: all; }
+</style>
+</head>
+<body>
+<main>
+<h1>You're invited to a group</h1>
+<p>Congruent is an iPhone app for keeping the promises you make to yourself.</p>
+<ol>
+  <li><span>Step 1</span><a class="button" href="https://apps.apple.com/app/id6851892738">Get Congruent</a></li>
+  <li id="join" hidden><span>Step 2, once it's installed</span><a class="button quiet" id="open" href="#">Join the group</a></li>
+</ol>
+<p id="by-hand" hidden>Or type this code in the Groups tab:<br><code id="code"></code></p>
+</main>
+<script>
+  // The code stays in this browser: the part of a link after "#" is never sent to a website.
+  const code = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  if (/^[0-9A-Z]{4}(-[0-9A-Z]{4}){5}$/.test(code)) {
+    document.getElementById("open").href = "congruent://join#" + code;
+    document.getElementById("code").textContent = code;
+    document.getElementById("join").hidden = false;
+    document.getElementById("by-hand").hidden = false;
+  }
+</script>
+</body>
+</html>
